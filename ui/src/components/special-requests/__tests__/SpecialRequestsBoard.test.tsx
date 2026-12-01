@@ -55,8 +55,8 @@ jest.mock("@dnd-kit/core", () => {
     DragOverlay: ({ children }: { children: React.ReactNode }) => (
       <>{children}</>
     ),
-    PointerSensor: class {},
-    KeyboardSensor: class {},
+    PointerSensor: class { },
+    KeyboardSensor: class { },
     useSensor: () => ({}),
     useSensors: (...args: unknown[]) => args,
     useDroppable: () => ({ setNodeRef: jest.fn(), isOver: false }),
