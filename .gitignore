@@ -80,3 +80,6 @@ coverage/
 .nyc_output/
 # Local Pi runtime state
 .atl/
+
+node_modules
+
