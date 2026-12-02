@@ -148,18 +148,18 @@ export const SpecialRequestsBoard: React.FC<SpecialRequestsBoardProps> = ({ lng 
             <p className="text-on-surface-variant/60 text-lg font-medium">{t('specialRequests.empty.board')}</p>
           </div>
         ) : (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {COLUMNS.map((col) => (
-            <BoardColumn
-              key={col.status}
-              status={col.status}
-              label={t(col.labelKey)}
-              orders={getOrdersByStatus(col.status)}
-              isLoading={isLoading}
-              emptyLabel={t('specialRequests.empty.column')}
-            />
-          ))}
-        </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {COLUMNS.map((col) => (
+              <BoardColumn
+                key={col.status}
+                status={col.status}
+                label={t(col.labelKey)}
+                orders={getOrdersByStatus(col.status)}
+                isLoading={isLoading}
+                emptyLabel={t('specialRequests.empty.column')}
+              />
+            ))}
+          </div>
         )}
 
         <DragOverlay>
