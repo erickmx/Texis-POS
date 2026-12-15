@@ -44,6 +44,12 @@ jest.mock('swr', () => ({
   default: () => ({ data: [] }),
 }));
 
+const mockUpdateProduct = jest.fn();
+jest.mock('@/lib/api/products', () => ({
+  createProduct: jest.fn(),
+  updateProduct: (...args: unknown[]) => mockUpdateProduct(...args),
+}));
+
 const mockCancel = jest.fn();
 const mockSuccess = jest.fn();
 
@@ -65,7 +71,30 @@ describe('ProductForm', () => {
   beforeEach(() => {
     mockSuccess.mockClear();
     mockCancel.mockClear();
+    mockUpdateProduct.mockReset();
+    mockUpdateProduct.mockResolvedValue({});
   });
+
+  const existingProduct: ModalProduct = {
+    id: '1',
+    name: 'Existing Product',
+    description: 'Existing description',
+    categories: [],
+    satCode: '12345678',
+    buyPrice: 50,
+    salePrice: 75,
+    stockLevel: 10,
+    image: undefined,
+    isDeleted: false,
+    createdAt: '2024-01-01T00:00:00Z',
+  };
+
+  const submitEdit = async () => {
+    renderForm({ mode: 'edit', initialData: existingProduct });
+    fireEvent.click(screen.getByRole('button', { name: 'Save Product' }));
+    await waitFor(() => expect(mockUpdateProduct).toHaveBeenCalledTimes(1));
+    return mockUpdateProduct.mock.calls[0][1];
+  };
 
   it('should render all form fields in create mode.', () => {
     renderForm();
@@ -128,5 +157,15 @@ describe('ProductForm', () => {
     renderForm();
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(mockCancel).toHaveBeenCalled();
+  });
+
+  it('should not send an sku when saving an edited product.', async () => {
+    const dto = await submitEdit();
+    expect(dto).not.toHaveProperty('sku');
+  });
+
+  it('should send an empty image when the edited product has no image.', async () => {
+    const dto = await submitEdit();
+    expect(dto.image).toBe('');
   });
 });

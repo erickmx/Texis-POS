@@ -4,6 +4,7 @@ import (
 	"context"
 	"testing"
 
+	"github.com/erickmx/texis-pos/internal/inventory"
 	"github.com/erickmx/texis-pos/internal/inventory/validation"
 	"github.com/erickmx/texis-pos/pkg/supabase"
 	"github.com/stretchr/testify/assert"
@@ -51,4 +52,16 @@ func TestSupabaseProductRepository_GetAllFiltered(t *testing.T) {
 	assert.NoError(t, err)
 	assert.NotNil(t, products)
 	assert.GreaterOrEqual(t, count, int64(0))
+}
+
+func TestStripCategoryIDs_UpdateOnlySendsPresentFields(t *testing.T) {
+	stock := 7
+	payload := stripCategoryIDs(inventory.UpdateProductDTO{
+		StockLevel:  &stock,
+		CategoryIDs: []string{"c1"},
+	})
+
+	// Absent fields must not reach PostgREST as null: that would wipe
+	// unit_sat/reorder_point and break NOT NULL columns like title.
+	assert.Equal(t, map[string]interface{}{"stock_level": float64(7)}, payload)
 }

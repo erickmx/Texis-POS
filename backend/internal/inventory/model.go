@@ -38,16 +38,16 @@ type CreateProductDTO struct {
 }
 
 type UpdateProductDTO struct {
-	Title        *string  `json:"title"`
-	Description  *string  `json:"description"`
-	SKU          *string  `json:"sku"`
-	ClaveSAT     *string  `json:"clave_sat"`
-	UnitSAT      *string  `json:"unit_sat"`
-	BuyPrice     *float64 `json:"buy_price"`
-	SalePrice    *float64 `json:"sale_price"`
-	StockLevel   *int     `json:"stock_level"`
-	ReorderPoint *int     `json:"reorder_point"`
-	ImageURL     *string  `json:"image_url"`
+	Title        *string  `json:"title,omitempty"`
+	Description  *string  `json:"description,omitempty"`
+	SKU          *string  `json:"sku,omitempty"`
+	ClaveSAT     *string  `json:"clave_sat,omitempty"`
+	UnitSAT      *string  `json:"unit_sat,omitempty"`
+	BuyPrice     *float64 `json:"buy_price,omitempty"`
+	SalePrice    *float64 `json:"sale_price,omitempty"`
+	StockLevel   *int     `json:"stock_level,omitempty"`
+	ReorderPoint *int     `json:"reorder_point,omitempty"`
+	ImageURL     *string  `json:"image_url,omitempty"`
 	CategoryIDs  []string `json:"category_ids,omitempty"`
 }
 
