@@ -116,15 +116,16 @@ export const ProductForm: React.FC<ProductFormProps> = ({
         imageUrl = data.image;
       }
 
+      // sku is not edited here; sending '' would hit the UNIQUE sku constraint.
+      // An empty image clears it on update (absent fields are left as they are).
       const dto = {
         name: data.name,
         description: data.description,
-        sku: '',
         satCode: data.satCode || '',
         buyPrice: data.buyPrice,
         salePrice: data.salePrice,
         stockLevel: data.stock,
-        image: imageUrl,
+        image: imageUrl ?? '',
         categoryIds: data.categoryIds,
       };
 
